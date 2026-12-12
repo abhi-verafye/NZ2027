@@ -174,7 +174,7 @@ details li{margin:4px 0}
 <div id="drv"><div class="p">Please take us to</div><div class="n" id="drvn"></div><div class="a" id="drva"></div><div class="r"><a class="btn p" id="drvm" target="_blank" rel="noopener">Open in Maps</a><button class="btn" id="drvx">Done</button></div></div>
 <div id="upd">A new version is ready · Tap to update</div>
 <script>
-const SALT="bQR+bVaBt9UkGxZcLeIPEA==",ITER=600000,BUILD="03e3903c87ff";
+const SALT="bQR+bVaBt9UkGxZcLeIPEA==",ITER=600000,BUILD="4faf18cf5fb6";
 const KEY_LS="nzk",DAY_LS="nzday";
 /* Unsplash photos (Unsplash License): id, photographer */
 const PH={
@@ -387,7 +387,7 @@ function vInfo(){
 document.addEventListener("click",e=>{
   const id=e.target.closest("button")?.id;
   if(id==="lockbtn"){localStorage.removeItem(KEY_LS);location.reload()}
-  if(id==="refbtn"){navigator.serviceWorker?.getRegistration().then(r=>r&&r.update());toast("Checking for updates…")}
+  if(id==="refbtn"){toast("Checking for updates…");navigator.serviceWorker?.getRegistration().then(r=>r&&r.update()).then(()=>setTimeout(()=>navigator.serviceWorker.getRegistration().then(g=>{if(!(g&&(g.installing||g.waiting)))toast("You have the latest version ("+BUILD+")")}),2500)).catch(()=>toast("Could not check. Are you online?"))}
 });
 async function openVoucher(ref){
   const [id,i]=ref.split("|");const t=D.tickets.find(x=>x.id===id);const v=t.vouchers[+i];
@@ -404,8 +404,12 @@ async function openVoucher(ref){
 }
 $("#ovx").onclick=()=>{$("#ov").style.display="none";document.body.style.overflow="";$("#ovb").querySelectorAll("img").forEach(i=>URL.revokeObjectURL(i.src));$("#ovb").innerHTML=""};
 if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("sw.js").then(reg=>{
+  const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadCtl||reloaded)return;reloaded=true;if($("#ov").style.display&&$("#ov").style.display!=="none")$("#upd").style.display="block";else location.reload()});
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
     reg.addEventListener("updatefound",()=>{const w=reg.installing;w&&w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)$("#upd").style.display="block"})});
+    reg.update().catch(()=>{});
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})});
   });
   $("#upd").onclick=()=>location.reload();
 }
