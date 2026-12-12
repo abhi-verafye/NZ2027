@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f3d3e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NZ Trip">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>NZ Trip</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d2424;--muted:#66706f;--line:#e3ded3;--brand:#0f3d3e;--brand2:#1f6f6b;--accent:#e07a3f;--ok:#2e7d4f;--warn:#b5651d;--chip:#ebe6da;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#121616;--card:#1c2222;--ink:#ecefee;--muted:#9aa6a4;--line:#2b3333;--chip:#263030;--brand:#0c2f30;--brand2:#3aa39b}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
+header h1{font-size:17px;margin:0;flex:1;font-weight:650;letter-spacing:.2px}
+header .clk{font-size:12px;opacity:.85;text-align:right;line-height:1.25;font-variant-numeric:tabular-nums}
+header button{background:none;border:0;color:#fff;font-size:22px;padding:4px 6px}
+main{padding:12px 12px calc(84px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;background:none;border:0;padding:8px 0 9px;color:var(--muted);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button .i{font-size:21px;line-height:1}
+nav.tabs button.on{color:var(--brand2)}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.06);border:1px solid var(--line)}
+.card h2{font-size:18px;margin:0 0 4px}
+.card h3{font-size:15px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:14px}
+.sec{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:18px 4px 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600}
+.chip.on{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.chip small{display:block;font-size:10px;font-weight:500;opacity:.8}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;background:var(--chip);color:var(--ink);text-decoration:none}
+.btn.p{background:var(--brand2);color:#fff}
+.btn.a{background:var(--accent);color:#fff}
+.ref{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--chip);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ref .l{font-size:12px;color:var(--muted)}
+.ref .v{font-size:20px;font-weight:700;letter-spacing:.5px;font-variant-numeric:tabular-nums;word-break:break-all}
+.ref button{border:0;background:none;color:var(--brand2);font-weight:700;font-size:13px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl .t{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px;color:var(--brand2)}
+.tl .nav{display:inline-block;margin-top:5px;font-size:13px;font-weight:600;color:var(--brand2);text-decoration:none}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--chip);color:var(--muted);vertical-align:middle}
+.badge.veg{background:#e3f3e8;color:#1f6b3d}
+.badge.pend{background:#fdeedd;color:#9a4f12}
+@media (prefers-color-scheme:dark){.badge.veg{background:#1d3a28;color:#9fe0b4}.badge.pend{background:#3d2a17;color:#f2b77d}}
+.note{background:#fff7e8;border:1px solid #f1dcb2;color:#6b4a12;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+@media (prefers-color-scheme:dark){.note{background:#2c2416;border-color:#4a3b1f;color:#f0d9a8}}
+ul.plain{margin:6px 0 0;padding-left:18px}
+ul.plain li{margin:3px 0}
+.addr{font-size:15px;margin-top:6px}
+.kv{font-size:14px;margin-top:4px}
+details summary{cursor:pointer;font-weight:600;color:var(--brand2);margin-top:8px}
+#lock{position:fixed;inset:0;background:var(--brand);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:20;text-align:center}
+#lock h1{font-size:26px;margin:8px 0 4px}
+#lock input{font-size:22px;padding:12px 14px;border-radius:12px;border:0;width:min(320px,90vw);text-align:center;margin:18px 0 10px}
+#lock button{font-size:17px;padding:12px 28px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:700}
+#lock .err{min-height:22px;color:#ffd0b5;font-size:14px;margin-top:10px}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:30;overflow:auto;display:none;padding:calc(env(safe-area-inset-top) + 52px) 8px 24px}
+#ov img{display:block;width:100%;max-width:900px;margin:0 auto 10px;border-radius:6px;background:#fff}
+#ov .x{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:10px;z-index:31;background:#fff;color:#000;border:0;border-radius:999px;font-size:16px;font-weight:700;padding:8px 14px}
+#ov .ttl{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:14px;right:90px;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#drv{position:fixed;inset:0;background:#fff;color:#000;z-index:30;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 20px) 22px 24px}
+#drv .p{font-size:18px;color:#555}
+#drv .n{font-size:30px;font-weight:800;margin:12px 0 10px;line-height:1.15}
+#drv .a{font-size:34px;font-weight:700;line-height:1.2}
+#drv .row{margin-top:auto;display:flex;gap:10px}
+#drv .row .btn{font-size:17px;padding:14px 18px}#drv .btn.p{color:#fff}
+#upd{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9;background:var(--accent);color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;display:none;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:#222;color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;z-index:40}
+.coords{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hero{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;border:0}
+.hero .muted{color:#d5ecea}
+</style>
+</head>
+<body>
+<div id="lock">
+  <div style="font-size:44px">🗺️</div>
+  <h1>NZ Trip 2027</h1>
+  <div style="opacity:.85">Enter the family passcode</div>
+  <input id="pc" type="password" inputmode="text" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Passcode">
+  <button id="go">Open</button>
+  <div class="err" id="err"></div>
+  <div style="opacity:.6;font-size:12px;margin-top:20px">Asked once per phone. Works offline after the first open.</div>
+</div>
+<header>
+  <h1 id="ht">NZ Trip</h1>
+  <div class="clk" id="clk"></div>
+  <button id="mbtn" aria-label="Info">☰</button>
+</header>
+<main id="main"></main>
+<nav class="tabs" id="tabs">
+  <button data-t="plan" class="on"><span class="i">🧳</span>Plan</button>
+  <button data-t="tickets"><span class="i">🎫</span>Tickets</button>
+  <button data-t="driver"><span class="i">🚕</span>Show driver</button>
+  <button data-t="food"><span class="i">🍛</span>Veg food</button>
+</nav>
+<div id="ov"><div class="ttl" id="ovt"></div><button class="x" id="ovx">Close ✕</button><div id="ovb"></div></div>
+<div id="drv"><div class="p">Please take us to:</div><div class="n" id="drvn"></div><div class="a" id="drva"></div><div class="row"><a class="btn p" id="drvm" target="_blank" rel="noopener">Open in Maps</a><button class="btn" id="drvx">Close</button></div></div>
+<div id="upd">Update ready · tap to reload</div>
+<script>
+const SALT="bQR+bVaBt9UkGxZcLeIPEA==",ITER=600000,BUILD="e640d6433e64";
+const KEY_LS="nzk",DAY_LS="nzday";
+let K=null,D=null,TAB="plan",DAY=null,AREA=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ub64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const tel=s=>{const m=String(s).match(/\+?[\d\s]{6,}/);return m?m[0].replace(/\s/g,""):null};
+
+async function derive(pass){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},true,["decrypt"]);
+}
+async function dec(key,buf){
+  const u=new Uint8Array(buf);
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},key,u.slice(12));
+}
+async function load(key){
+  const r=await fetch("d.bin",{cache:"no-cache"}).catch(()=>caches.match("d.bin"));
+  const buf=await r.arrayBuffer();
+  const plain=await dec(key,buf);
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+async function boot(){
+  const saved=localStorage.getItem(KEY_LS);
+  if(saved){
+    try{
+      const k=await crypto.subtle.importKey("raw",b64(saved),{name:"AES-GCM"},true,["decrypt"]);
+      D=await load(k);K=k;return start();
+    }catch(e){localStorage.removeItem(KEY_LS)}
+  }
+  $("#lock").style.display="flex";
+  $("#pc").focus();
+}
+async function unlock(){
+  const p=$("#pc").value.trim();if(!p)return;
+  $("#err").textContent="Unlocking…";$("#go").disabled=true;
+  try{
+    const k=await derive(p);D=await load(k);K=k;
+    localStorage.setItem(KEY_LS,ub64(await crypto.subtle.exportKey("raw",k)));
+    start();
+  }catch(e){$("#err").textContent=navigator.onLine?"That passcode didn't work. Try again.":"You're offline and this phone hasn't been unlocked yet.";}
+  $("#go").disabled=false;
+}
+$("#go").onclick=unlock;$("#pc").onkeydown=e=>{if(e.key==="Enter")unlock()};
+
+function nzDateISO(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Pacific/Auckland"}).format(new Date())}
+function todayDay(){
+  const t=nzDateISO();const i=D.days.findIndex(d=>d.iso===t);
+  if(i>=0)return D.days[i].n;
+  return t<D.days[0].iso?D.days[0].n:D.days[D.days.length-1].n;
+}
+function clock(){
+  const f=tz=>new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",weekday:"short"}).format(new Date());
+  $("#clk").innerHTML="NZ "+esc(f("Pacific/Auckland"))+"<br>India "+esc(f("Asia/Kolkata"));
+}
+function start(){
+  $("#lock").style.display="none";
+  $("#ht").textContent=D.trip.title;
+  clock();setInterval(clock,30000);
+  DAY=+(sessionStorage.getItem(DAY_LS)??todayDay());
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+  $("#mbtn").onclick=()=>show("info");
+  show(location.hash.slice(1)||"plan");
+}
+function show(t){
+  TAB=t;history.replaceState(null,"","#"+t);
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  const m=$("#main");
+  m.innerHTML={plan:vPlan,tickets:vTickets,driver:vDriver,food:vFood,info:vInfo}[t]?.()??"";
+  bind(m);window.scrollTo(0,0);
+}
+function bind(root){
+  root.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+  root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>openVoucher(b.dataset.v));
+  root.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{DAY=+b.dataset.day;sessionStorage.setItem(DAY_LS,DAY);show("plan")});
+  root.querySelectorAll("[data-drv]").forEach(b=>b.onclick=()=>openDriver(b.dataset.drv));
+  root.querySelectorAll("[data-area]").forEach(b=>b.onclick=()=>{AREA=b.dataset.area||null;show("food")});
+  root.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>show(b.dataset.goto));
+  const on=root.querySelector(".chip.on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
+}
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1600)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("Copied: "+t)}catch(e){toast(t)}}
+
+function refBox(r){return `<div class="ref"><div><div class="l">${esc(r.label)}</div><div class="v">${esc(r.value)}</div></div><button data-copy="${esc(r.value)}">Copy</button></div>`}
+function mapBtns(o){
+  let h="";
+  if(o.mapsNav)h+=`<a class="btn p" href="${esc(o.mapsNav)}" target="_blank" rel="noopener">🧭 Directions</a>`;
+  if(o.mapsPlace)h+=`<a class="btn" href="${esc(o.mapsPlace)}" target="_blank" rel="noopener">📍 Find in Maps</a>`;
+  return h;
+}
+function vouchers(t){return (t.vouchers||[]).map((v,i)=>`<button class="btn a" data-v="${esc(t.id)}|${i}">📄 ${t.vouchers.length>1?esc(v.label):"Voucher"}</button>`).join("")}
+function ticketCard(t,open){
+  const pend=t.pending?`<div class="note" style="margin:8px 0 0">⚠️ ${esc(t.pending)}</div>`:"";
+  const st=/^booked/i.test(t.status)?"":`<span class="badge pend">${esc(t.status)}</span> `;
+  const rooms=(t.roomList||[]).length?`<details><summary>Who's in which room</summary><ul class="plain">${t.roomList.map(r=>`<li><b>${esc(r.room)}</b> · ${esc(r.family)}<br><span class="muted">${esc(r.names)}</span></li>`).join("")}</ul></details>`:"";
+  return `<div class="card">
+    <h3>${st}${esc(t.title)}</h3>
+    <div class="muted">${esc(t.dates)}</div>
+    ${pend}
+    ${t.refs.map(refBox).join("")}
+    ${t.lead?`<div class="kv">👤 ${esc(t.lead)}${t.host?` · Host: ${esc(t.host)}`:""}</div>`:""}
+    ${t.checkin?`<div class="kv">🕒 ${esc(t.checkin)} · ${esc(t.checkout)}</div>`:""}
+    <div class="addr">📍 ${esc(t.address)}${t.approx?' <span class="badge">pin approx.</span>':""}</div>
+    ${t.phone?`<div class="kv">☎️ ${tel(t.phone)?`<a href="tel:${tel(t.phone)}">${esc(t.phone)}</a>`:esc(t.phone)}</div>`:""}
+    <div class="btns">${vouchers(t)}${mapBtns(t)}<button class="btn" data-drv="t:${esc(t.id)}">🚕 Show driver</button></div>
+    ${(t.notes||[]).length?`<details ${open?"open":""}><summary>Notes</summary><ul class="plain">${t.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></details>`:""}
+    ${rooms}
+  </div>`;
+}
+function foodCard(f,compact){
+  return `<div class="card">
+    <h3>${esc(f.name)} <span class="badge veg">${esc(f.veg)}</span></h3>
+    <div class="muted">${esc(f.cuisine)} · ${esc(f.area)}</div>
+    ${compact?"":`<div class="addr">📍 ${esc(f.address)}</div>
+    <div class="kv">🕒 ${esc(f.hours)}</div>
+    ${f.phone?`<div class="kv">☎️ <a href="tel:${tel(f.phone)}">${esc(f.phone)}</a></div>`:""}`}
+    ${f.tip?`<div class="kv">💡 ${esc(f.tip)}</div>`:""}
+    <div class="btns"><a class="btn p" href="${esc(f.mapsNav)}" target="_blank" rel="noopener">🧭 Directions</a><a class="btn" href="${esc(f.mapsPlace)}" target="_blank" rel="noopener">📍 Open listing</a><a class="btn" href="${esc(f.mapsPin)}" target="_blank" rel="noopener">📌 Pin</a></div>
+    <div class="coords" style="margin-top:6px">${f.lat.toFixed(5)}, ${f.lng.toFixed(5)}${f.approx?" · approximate pin":""}</div>
+  </div>`;
+}
+
+function vPlan(){
+  const d=D.days.find(x=>x.n===DAY)||D.days[0];
+  const chips=D.days.map(x=>`<button class="chip ${x.n===d.n?"on":""}" data-day="${x.n}">Day ${x.n}<small>${esc(x.date.replace(/ 2027$/,""))}</small></button>`).join("");
+  const stays=D.tickets.filter(t=>t.kind==="stay"&&t.days.includes(d.n));
+  const books=D.tickets.filter(t=>t.kind!=="stay"&&t.days.includes(d.n));
+  const fl=D.flights.filter(f=>f.day===d.n);
+  const todo=D.todo.filter(x=>x.day===d.n);
+  const food=D.food.filter(f=>f.days.includes(d.n));
+  const idx=D.days.indexOf(d);
+  let h=`<div class="chips">${chips}</div>
+  <div class="card hero"><div class="muted">${esc(d.date)} · Day ${d.n}</div><h2>${esc(d.title)}</h2>
+   <div class="btns">${d.route?`<a class="btn a" href="${esc(d.route)}" target="_blank" rel="noopener">🗺️ Day route in Maps</a>`:""}
+   ${idx>0?`<button class="btn" data-day="${D.days[idx-1].n}">‹ Prev</button>`:""}${idx<D.days.length-1?`<button class="btn" data-day="${D.days[idx+1].n}">Next ›</button>`:""}</div></div>`;
+  if(d.flags)h+=`<div class="note">⚠️ ${esc(d.flags)}</div>`;
+  h+=`<div class="sec">Timeline</div><div class="card"><ul class="tl">${d.items.map(it=>`<li><div class="t">${esc(it.time)}</div><div>${esc(it.what)}${it.pin?`<br><a class="nav" href="${esc("https://www.google.com/maps/dir/?api=1&destination="+it.pin.lat+","+it.pin.lng)}" target="_blank" rel="noopener">🧭 ${esc(it.pin.name)}</a>`:""}</div></li>`).join("")}</ul></div>`;
+  if(fl.length||books.length||todo.length){
+    h+=`<div class="sec">Bookings today</div>`;
+    h+=fl.map(f=>`<div class="card"><h3>✈️ ${esc(f.title)}</h3><div class="muted">${esc(f.detail)}</div></div>`).join("");
+    h+=books.map(t=>ticketCard(t)).join("");
+    h+=todo.map(x=>`<div class="card"><h3><span class="badge pend">Not booked yet</span> ${esc(x.title)}</h3><div class="muted">${esc(x.status)}</div></div>`).join("");
+  }
+  if(stays.length){h+=`<div class="sec">Tonight</div>`+stays.map(t=>ticketCard(t)).join("")}
+  else if(d.stay&&d.stay!=="—"){h+=`<div class="sec">Tonight</div><div class="card">${esc(d.stay)}</div>`}
+  h+=`<div class="sec">Food plan</div><div class="card">${esc(d.eat)}</div>`;
+  if(food.length)h+=`<div class="sec">Veg places for today</div>`+food.map(f=>foodCard(f,true)).join("");
+  return h;
+}
+function vTickets(){
+  const g=(k,title)=>{const l=D.tickets.filter(t=>t.kind===k);return l.length?`<div class="sec">${title}</div>`+l.map(t=>ticketCard(t)).join(""):""};
+  return `<div class="note">Tap a number to copy it. Vouchers open offline.</div>`+
+    g("stay","Stays")+g("car","Cars")+g("activity","Activities")+
+    `<div class="sec">Flights</div>`+D.flights.map(f=>`<div class="card"><h3>✈️ ${esc(f.title)}</h3><div class="muted">${esc(f.detail)}</div></div>`).join("")+
+    (D.todo.length?`<div class="sec">Not booked yet</div>`+D.todo.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><div class="muted">${esc(x.date)} · ${esc(x.status)}</div></div>`).join(""):"");
+}
+function places(){
+  const l=D.tickets.filter(t=>t.address).map(t=>({id:"t:"+t.id,name:t.title.split(" · ")[0],addr:t.address.split(" (")[0],sub:t.dates,maps:t.mapsPlace}));
+  return l;
+}
+function vDriver(){
+  return `<div class="note">Tap a place to show its address in large text.</div>`+places().map(p=>`<div class="card" data-drv="${esc(p.id)}" style="cursor:pointer"><h3>${esc(p.name)}</h3><div class="addr" style="font-size:18px;font-weight:600">${esc(p.addr)}</div><div class="muted">${esc(p.sub)}</div></div>`).join("");
+}
+function openDriver(id){
+  const p=places().find(x=>x.id===id);if(!p)return;
+  $("#drvn").textContent=p.name;$("#drva").textContent=p.addr;$("#drvm").href=p.maps||"#";
+  $("#drv").style.display="flex";
+}
+$("#drvx").onclick=()=>$("#drv").style.display="none";
+function vFood(){
+  const areas=[...new Set(D.food.map(f=>f.area))];
+  const chips=`<button class="chip ${!AREA?"on":""}" data-area="">All</button>`+areas.map(a=>`<button class="chip ${AREA===a?"on":""}" data-area="${esc(a)}">${esc(a)}</button>`).join("");
+  const l=D.food.filter(f=>!AREA||f.area===AREA);
+  return `<div class="chips">${chips}</div><div class="note">Vegetarian or veg-friendly, eggs OK, Indian first. Hours were checked in Dec 2026: confirm on the listing before you go.</div>`+l.map(f=>foodCard(f)).join("");
+}
+function vInfo(){
+  return `<div class="card hero"><h2>${esc(D.trip.title)}</h2><div class="muted">${esc(D.trip.subtitle)}</div></div>
+  <div class="card"><h3>🚨 Emergency</h3><div class="btns"><a class="btn a" href="tel:111">Call 111</a></div><div class="muted" style="margin-top:6px">Police, fire and ambulance. Free from any phone.</div>
+  <ul class="plain">${D.hospitals.map(h=>`<li><b>${esc(h.area)}:</b> <a href="${esc(h.maps)}" target="_blank" rel="noopener">${esc(h.name)}</a></li>`).join("")}</ul></div>
+  <div class="card"><h3>👨‍👩‍👦 Travellers</h3>${D.travellers.map(f=>`<div class="kv"><b>${esc(f.family)}</b><br><span class="muted">${f.names.map(esc).join("<br>")}</span></div>`).join("")}</div>
+  <div class="card"><h3>📶 Before you go</h3><ul class="plain"><li>Open this app once on Wi-Fi so every voucher is saved on the phone.</li><li>In Google Maps, download offline areas: Auckland–Rotorua, Queenstown–Te Anau–Milford, and Mt Cook–Tekapo–Christchurch.</li><li>There's little or no signal on the Milford Road and around Mt Cook.</li></ul></div>
+  <div class="card"><h3>ℹ️ About this app</h3><div class="muted">Version ${esc(BUILD)} · built ${esc(D.builtAt)} from ${esc(D.source)}</div>
+  <div class="btns"><button class="btn" id="lockbtn">🔒 Lock this phone</button><button class="btn" id="refbtn">↻ Check for update</button></div></div>`;
+}
+document.addEventListener("click",e=>{
+  if(e.target.id==="lockbtn"){localStorage.removeItem(KEY_LS);location.reload()}
+  if(e.target.id==="refbtn"){navigator.serviceWorker?.getRegistration().then(r=>r&&r.update());toast("Checking…")}
+});
+
+async function openVoucher(ref){
+  const [id,i]=ref.split("|");const t=D.tickets.find(x=>x.id===id);const v=t.vouchers[+i];
+  $("#ovt").textContent=t.title;$("#ovb").innerHTML='<div style="color:#fff;text-align:center;margin-top:40px">Opening…</div>';
+  $("#ov").style.display="block";document.body.style.overflow="hidden";
+  try{
+    const urls=[];
+    for(const p of v.pages){
+      const r=await fetch("v/"+p).catch(()=>caches.match("v/"+p));
+      const plain=await dec(K,await r.arrayBuffer());
+      urls.push(URL.createObjectURL(new Blob([plain],{type:"image/jpeg"})));
+    }
+    $("#ovb").innerHTML=urls.map(u=>`<img src="${u}" alt="voucher page">`).join("");
+  }catch(e){$("#ovb").innerHTML='<div style="color:#fff;text-align:center;margin-top:40px">Couldn\'t open this voucher offline. Open the app once on Wi-Fi.</div>'}
+}
+$("#ovx").onclick=()=>{$("#ov").style.display="none";document.body.style.overflow="";$("#ovb").querySelectorAll("img").forEach(i=>URL.revokeObjectURL(i.src));$("#ovb").innerHTML=""};
+
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    reg.addEventListener("updatefound",()=>{const w=reg.installing;w&&w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller){$("#upd").style.display="block"}})});
+  });
+  $("#upd").onclick=()=>location.reload();
+}
+boot();
+</script>
+</body>
+</html>
