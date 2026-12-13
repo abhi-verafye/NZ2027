@@ -123,6 +123,9 @@ details li{margin:4px 0}
 #lock .clan{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
 .cast{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
 .cast span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap}
+#lock .logo{width:112px;height:112px;border-radius:50%;margin:-82px auto 10px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#fff}
+#lock .tag{font-style:italic;font-size:14px;margin-top:8px}
+.hero img.hlogo{position:static;opacity:1;width:72px;height:72px;object-fit:contain;border-radius:50%;display:block;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.3);background:#fff}
 #lock .err{min-height:20px;color:#ffe0cc;font-size:14px;margin-top:10px}
 #lock .credit{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;font-size:10px;opacity:.7}
 #ov{position:fixed;inset:0;background:#000;z-index:40;overflow:auto;display:none;padding:calc(env(safe-area-inset-top) + 60px) 10px 30px}
@@ -149,10 +152,12 @@ details li{margin:4px 0}
 <div id="lock">
   <div class="credit" id="lockc"></div>
   <div class="panel">
-    <div class="clan">TTS Clan</div>
+    <img class="logo" src="icon-512.png" alt="SaTupTam Clan">
+    <div class="clan">SaTupTam Clan</div>
     <h1>New Zealand</h1>
-    <p>3 – 17 April 2027 · Starring ShViPa n Damash</p>
-    <div class="cast"><span>⚔️ 3 Musketeers</span><span>👑 3 Boss Ladies</span><span>🚗 3 Drivers-cum-Coolies</span></div>
+    <p>3 – 17 April 2027</p>
+    <p class="tag">Endless Santosha, with a rich dollop of ghee on top! 🍯</p>
+    <div class="cast"><span>👑 3 Boss Ladies</span><span>⚡ 3 Minions</span><span>🧳 3 Drivers-cum-Coolies</span></div>
     <input id="pc" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Passcode">
     <button id="go">Unlock</button>
     <div class="err" id="err"></div>
@@ -174,7 +179,7 @@ details li{margin:4px 0}
 <div id="drv"><div class="p">Please take us to</div><div class="n" id="drvn"></div><div class="a" id="drva"></div><div class="r"><a class="btn p" id="drvm" target="_blank" rel="noopener">Open in Maps</a><button class="btn" id="drvx">Done</button></div></div>
 <div id="upd">A new version is ready · Tap to update</div>
 <script>
-const SALT="bQR+bVaBt9UkGxZcLeIPEA==",ITER=600000,BUILD="6d8bb6dade90";
+const SALT="bQR+bVaBt9UkGxZcLeIPEA==",ITER=600000,BUILD="f74c5e3b2e51";
 const KEY_LS="nzk",DAY_LS="nzday";
 /* Unsplash photos (Unsplash License): id, photographer */
 const PH={
@@ -378,7 +383,7 @@ function vFood(){
     `<div class="chips">${chips}</div><div class="lsub" style="margin-top:4px">Hours checked Dec 2026. Confirm on the listing before you go.</div>`+l.map(f=>foodCard(f)).join("");
 }
 function vInfo(){
-  return hero("road",`<div class="eyebrow">TTS Clan · 3 – 17 April 2027</div><h2>${esc(D.trip.title)}</h2><div style="margin-top:6px;opacity:.9;font-size:15px">Starring ShViPa n Damash</div><div class="cast" style="justify-content:flex-start"><span>⚔️ 3 Musketeers</span><span>👑 3 Boss Ladies</span><span>🚗 3 Drivers-cum-Coolies</span></div>`)+
+  return hero("road",`<img class="hlogo" src="icon-512.png" alt=""><div class="eyebrow">SaTupTam Clan · 3 – 17 April 2027</div><h2>${esc(D.trip.title)}</h2><div style="margin-top:6px;opacity:.95;font-size:15px;font-style:italic">Endless Santosha, with a rich dollop of ghee on top! 🍯</div><div class="cast" style="justify-content:flex-start"><span>👑 3 Boss Ladies</span><span>⚡ 3 Minions</span><span>🧳 3 Drivers-cum-Coolies</span></div>`)+
   `<div class="card"><div class="top"><div class="tile" style="background:linear-gradient(135deg,#ff6961,#ff3b30)">${ICON.phone}</div><div style="flex:1"><h4>Emergency · 111</h4><div class="sub">Police, fire and ambulance. Free from any phone.</div></div></div><div class="btns"><a class="btn" style="background:var(--red);color:#fff" href="tel:111">${ICON.phone}Call 111</a></div>
    <details open><summary>Hospitals near each base</summary><ul>${D.hospitals.map(h=>`<li><b style="color:var(--ink)">${esc(h.area)}</b> · <a style="color:var(--blue);text-decoration:none" href="${esc(h.maps)}" target="_blank" rel="noopener">${esc(h.name)}</a></li>`).join("")}</ul></details></div>
   <div class="sec"><h3>Travellers</h3></div><div class="list">${D.travellers.map(f=>`<div><b>${esc(f.family)}</b><div class="sub">${f.names.map(esc).join("<br>")}</div></div>`).join("")}</div>
